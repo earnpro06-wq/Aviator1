@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator - Premium Loader</title>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* মেইন গেম আইফ্রেম */
+        #game-frame {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            filter: blur(15px);
+            transition: filter 1.5s ease;
+        }
+
+        /* লোডিং ওভারলে */
+        #loader-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        /* সার্কেল কন্টেইনার - রকেট বড় করার জন্য সাইজ একটু বাড়ানো হয়েছে */
+        .circle-container {
+            position: relative;
+            width: 150px; 
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        circle {
+            fill: none;
+            stroke-width: 5;
+            stroke-linecap: round;
+            cx: 75; cy: 75; r: 70; /* রেডিয়াস বাড়ানো হয়েছে */
+        }
+
+        .track { stroke: rgba(255, 255, 255, 0.1); }
+
+        .progress {
+            stroke: #e11d48;
+            stroke-dasharray: 439.8; /* 2 * PI * 70 */
+            stroke-dashoffset: 439.8;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        /* বড় করা রকেট - ঠিক মাঝখানে */
+        .rocket-center {
+            width: 110px; /* রকেট এখন অনেক বড় */
+            height: 110px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rocket-center dotlottie-wc {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* পারসেন্টেজ টেক্সট */
+        .status-text {
+            margin-top: 25px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+        }
+
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="game-frame" src="index.html"></iframe>
+
+    <div id="loader-overlay">
+        <div class="circle-container">
+            <svg>
+                <circle class="track"></circle>
+                <circle class="progress" id="bar"></circle>
+            </svg>
+            <div class="rocket-center">
+                <dotlottie-wc src="https://lottie.host/7644afae-39ed-4107-9c2c-e3d1c86a6c49/66bqMUWSPa.lottie" autoplay loop></dotlottie-wc>
+            </div>
+        </div>
+        <div class="status-text" id="status">LOADING 0%</div>
+    </div>
+
+    <script>
+        const bar = document.getElementById('bar');
+        const status = document.getElementById('status');
+        const loader = document.getElementById('loader-overlay');
+        const frame = document.getElementById('game-frame');
+
+        let val = 0;
+        const radius = 70;
+        const circumference = 2 * Math.PI * radius;
+
+        function updateLoading() {
+            val += Math.floor(Math.random() * 3) + 1;
+            
+            if (val > 100) val = 100;
+
+            const offset = circumference - (val / 100) * circumference;
+            bar.style.strokeDashoffset = offset;
+            status.innerText = `LOADING ${val}%`;
+
+            if (val < 100) {
+                setTimeout(updateLoading, 60);
+            } else {
+                setTimeout(complete, 600);
+            }
+        }
+
+        function complete() {
+            loader.classList.add('fade-out');
+            frame.style.filter = "blur(0px)";
+        }
+
+        window.onload = updateLoading;
+    </script>
+</body>
+</html>

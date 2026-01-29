@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bet History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="history-style.css">
+</head>
+<body>
+
+    <div class="history-card">
+        <div class="header">
+            <h3>My Bet History</h3>
+            <div class="close-btn" onclick="window.parent.toggleMenu(false)">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+
+        <div class="table-header">
+            <span>Date</span>
+            <span style="text-align: center;">Bet BDT</span>
+            <span style="text-align: center;">X</span>
+            <span style="text-align: center;">Cash out BDT</span>
+            <span></span>
+        </div>
+
+        <div class="bet-list" id="history-content">
+            <div id="status-msg">Loading history...</div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    
+    <script src="history-logic.js"></script>
+</body>
+</html>

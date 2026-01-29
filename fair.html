@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provably Fair Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Premium Glassmorphism UI --- */
+        body {
+            background: transparent; /* ব্যাকগ্রাউন্ড ট্রান্সপারেন্ট রাখা হয়েছে */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* ডাবল স্ক্রলবার বন্ধ করার জন্য */
+        }
+
+        .modal-card {
+            width: 95%; /* মোবাইলে ফিট হওয়ার জন্য একটু বাড়ানো হয়েছে */
+            max-width: 330px; 
+            background: #1b1c1d;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: #242526;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-header h3 {
+            color: #efefef;
+            margin: 0;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            color: #777;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+            padding: 5px; /* ক্লিক এরিয়া বাড়ানো হয়েছে */
+        }
+
+        .close-btn:hover { color: #fff; }
+
+        .content-body {
+            padding: 12px 15px;
+            color: #aaa;
+            font-size: 11.5px;
+            line-height: 1.4;
+        }
+
+        .info-text { margin-bottom: 8px; }
+
+        .fair-link {
+            color: #e11d48;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 11px;
+        }
+
+        .section-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #eee;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .seed-option {
+            margin: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .radio-btn {
+            min-width: 14px;
+            height: 14px;
+            border: 2px solid #444;
+            border-radius: 50%;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-btn.active { border-color: #28a745; }
+        .radio-btn.active::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #28a745;
+            border-radius: 50%;
+        }
+
+        .input-group {
+            background: #090909;
+            border-radius: 30px;
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-group span {
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 10.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .copy-btn {
+            color: #555;
+            cursor: pointer;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+        
+        .copy-btn:hover { color: #28a745; }
+
+        .change-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            display: block;
+            margin-left: auto;
+            opacity: 0.6;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 10px;
+            color: #555;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>Provably Fair Settings</h3>
+            <span class="close-btn" onclick="closeIframe()">✕</span>
+        </div>
+
+        <div class="content-body">
+            <div class="info-text">
+                This game uses Provably Fair technology to determine results. You can verify the fairness here.
+            </div>
+            
+            <a href="#" class="fair-link">
+                <i class="fa-regular fa-circle-question"></i> What is Provably Fair
+            </a>
+
+            <div class="section-box">
+                <div class="section-title">
+                    <i class="fa-solid fa-laptop"></i> Client seed:
+                </div>
+
+                <div class="seed-option">
+                    <div class="radio-btn active"></div>
+                    <div>
+                        <div style="color: #bbb; font-size: 11px;">Random on every game</div>
+                        <div class="input-group">
+                            <span id="client-seed">dHKxlVXqm4CfputGiaW72</span>
+                            <i class="fa-regular fa-copy copy-btn" onclick="copyText('client-seed')"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="seed-option">
+                    <div class="radio-btn"></div>
+                    <div style="width: 100%;">
+                        <div style="color: #555; font-size: 11px;">Enter manually</div>
+                        <button class="change-btn">CHANGE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title">
+                    <i class="fa-solid fa-server"></i> Server seed SHA256:
+                </div>
+                <div class="input-group">
+                    <span id="server-seed">5911727708af2357951b178eadc363a6...</span>
+                    <i class="fa-regular fa-copy copy-btn" onclick="copyText('server-seed')"></i>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                Verify each round's fairness from history.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                btn.classList.replace('fa-regular', 'fa-solid');
+                btn.style.color = '#28a745';
+                setTimeout(() => {
+                    btn.classList.replace('fa-solid', 'fa-regular');
+                    btn.style.color = '#555';
+                }, 1000);
+            });
+        }
+
+        function closeIframe() {
+            // মেইন পেজকে ক্লোজ সিগন্যাল পাঠানো
+            window.parent.postMessage('closeFairModal', '*');
+        }
+    </script>
+</body>
+</html>

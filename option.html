@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Menu Overlay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="option.css">
+</head>
+<body>
+
+    <div class="mini-page">
+        <div class="user-header">
+            <div class="avatar"></div>
+            <div class="user-info">
+                <div class="phone">01777853995</div>
+            </div>
+            <div class="change-avatar"><i class="fas fa-user-circle"></i> Change<br>Avatar</div>
+        </div>
+
+        <div class="menu-list">
+            <div class="menu-item">
+                <i class="fas fa-volume-up"></i> Sound
+                <label class="switch"><input type="checkbox" id="sound-toggle" checked><span class="slider"></span></label>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-music"></i> Music
+                <label class="switch"><input type="checkbox" id="music-toggle" checked><span class="slider"></span></label>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-fan"></i> Animation
+                <label class="switch"><input type="checkbox" id="sound-toggle" checked><span class="slider"></span></label>
+            </div>
+
+            <div class="menu-item"><i class="far fa-star"></i> Free Bets</div>
+            
+            <div class="menu-item" onclick="location.href='my-history.html'">
+                <i class="fas fa-history"></i> My Bet History
+            </div>
+
+            <div class="menu-item"><i class="fas fa-coins"></i> Game Limits</div>
+            <div class="menu-item"><i class="far fa-question-circle"></i> How To Play</div>
+            <div class="menu-item"><i class="far fa-file-alt"></i> Game Rules</div>
+            
+            <div class="menu-item" onclick="location.href='fair.html'">
+                <i class="fas fa-shield-alt"></i> Provably Fair Settings
+            </div>
+        </div>
+
+        <div class="close-area">
+            <div class="close-circle" onclick="parent.toggleMenu(false)">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="option.js"></script>
+</body>
+</html>

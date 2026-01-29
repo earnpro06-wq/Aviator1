@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BET BAJI VIP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body {
+            height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: url('https://i.postimg.cc/pd9TSd0B/images-15.jpg') no-repeat center center;
+            background-size: cover; position: relative;
+        }
+
+        body::before {
+            content: ""; position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7); z-index: 1;
+        }
+
+        .login-container {
+            width: 90%; max-width: 380px; padding: 35px 25px;
+            text-align: center; position: relative; z-index: 2;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-area { margin-bottom: 25px; }
+        .logo-area i { font-size: 3rem; color: #ffcc00; text-shadow: 0 0 20px rgba(255, 204, 0, 0.5); }
+        .logo-area h1 { font-size: 1.6rem; margin-top: 10px; letter-spacing: 2px; color: #ffcc00; font-weight: bold; }
+
+        .input-group { position: relative; margin-bottom: 15px; text-align: left; }
+        .input-group i { position: absolute; left: 15px; top: 25px; transform: translateY(-50%); color: #ffcc00; font-size: 1rem; }
+        .input-group input {
+            width: 100%; padding: 14px 15px 14px 45px;
+            background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px; color: white; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #ffcc00; background: rgba(0, 0, 0, 0.7); }
+
+        .error-msg { color: #ff4d4d; font-size: 0.75rem; margin-top: 5px; margin-left: 5px; display: none; font-weight: 500; }
+
+        .forgot-pass { text-align: right; margin-bottom: 20px; }
+        .forgot-pass a { color: #ccc; font-size: 0.8rem; text-decoration: none; }
+
+        .login-btn {
+            width: 100%; padding: 14px; background: linear-gradient(90deg, #ffcc00, #ffaa00);
+            color: #000; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: bold;
+            text-transform: uppercase; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        .login-btn:disabled { background: #888; cursor: not-allowed; box-shadow: none; }
+
+        .spinner { display: none; width: 20px; height: 20px; border: 3px solid rgba(0,0,0,0.3); border-top: 3px solid #000; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .register-link { margin-top: 25px; font-size: 0.9rem; color: #eee; }
+        .register-link a { color: #ffcc00; text-decoration: none; font-weight: bold; }
+
+        .support-fixed {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #25d366; width: 55px; height: 55px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.8rem; color: white; z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-area">
+            <i class="fas fa-bolt"></i>
+            <h1>BET BAJI VIP</h1>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="userInput" placeholder="Username or Phone" required>
+                <div id="userError" class="error-msg">User not found!</div>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <div id="passError" class="error-msg">Incorrect password!</div>
+            </div>
+
+            <div class="forgot-pass">
+                <a href="forgot.html">Forgot Password?</a>
+            </div>
+
+            <button type="submit" id="loginBtn" class="login-btn">
+                <span id="btnText">Login Now</span>
+                <div id="btnSpinner" class="spinner"></div>
+            </button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account? <a href="register.html">Register</a>
+        </div>
+    </div>
+
+    <a href="https://wa.me/8801XXXXXXXXX" class="support-fixed" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBMa1nuYGXgMufzJmTPuAlWmKsKrv0e8T8",
+            authDomain: "bet-baji-vip.firebaseapp.com",
+            projectId: "bet-baji-vip",
+            storageBucket: "bet-baji-vip.firebasestorage.app",
+            messagingSenderId: "763565912138",
+            appId: "1:763565912138:web:3d5d3f7c9db3817bc1b6b3"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        // লগইন স্ট্যাটাস চেক (ইউজার ইতিমধ্যে লগইন থাকলে হোমে পাঠিয়ে দিবে)
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                window.location.href = 'home.html';
+            }
+        });
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // এরর রিসেট
+            document.getElementById('userError').style.display = 'none';
+            document.getElementById('passError').style.display = 'none';
+
+            const userInput = document.getElementById('userInput').value.trim();
+            const pass = document.getElementById('loginPassword').value;
+
+            // বাটনে অ্যানিমেশন শুরু
+            loginBtn.disabled = true;
+            btnText.innerText = "Checking...";
+            btnSpinner.style.display = "block";
+
+            try {
+                let userEmail = "";
+
+                // ইমেইল চেক
+                if (userInput.includes("@")) {
+                    userEmail = userInput;
+                } else {
+                    // Firestore থেকে ইউজার সার্চ
+                    let queryRef;
+                    // ফোন নাকি ইউজারনেম তা চেক
+                    if (/^\d+$/.test(userInput)) {
+                        queryRef = db.collection("users").where("phone", "==", userInput);
+                    } else {
+                        queryRef = db.collection("users").where("username", "==", userInput);
+                    }
+
+                    const querySnapshot = await queryRef.get();
+
+                    if (querySnapshot.empty) {
+                        throw { code: "custom/user-not-found" };
+                    }
+                    userEmail = querySnapshot.docs[0].data().email;
+                }
+
+                // লগইন প্রসেস
+                await auth.signInWithEmailAndPassword(userEmail, pass);
+                
+                btnText.innerText = "Logging in...";
+                window.location.href = 'home.html';
+
+            } catch (error) {
+                btnSpinner.style.display = "none";
+                loginBtn.disabled = false;
+                btnText.innerText = "Login Now";
+
+                if (error.code === "auth/wrong-password") {
+                    document.getElementById('passError').style.display = 'block';
+                } else if (error.code === "custom/user-not-found" || error.code === "auth/user-not-found") {
+                    document.getElementById('userError').innerText = "Account not found!";
+                    document.getElementById('userError').style.display = 'block';
+                } else {
+                    alert("System Error: " + error.message);
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
